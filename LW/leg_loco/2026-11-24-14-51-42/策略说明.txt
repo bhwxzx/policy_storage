@@ -1,0 +1,275 @@
+策略说明
+
+归档目录: 2026-11-24-14-51-42
+任务: RobotLab-Isaac-Velocity-Flat-LW-leg-Roa-v0
+算法: ROAPPO
+Runner: OnPolicyRunnerROA
+训练 checkpoint: /home/server/liufengrong/robot_lab/logs/rsl_rl/LW_leg_flat_roa/2026-11-24_14-51-42/model_49999.pt
+训练轮次: 49999
+Checkpoint SHA-256: dd24cbd6c1baf05e56645535f7b8ac4c2e0fffb8b3d5d3797383faaf34b61650
+训练源码 commit: 7da0f830f450d73515f8304f80081093c38e699a
+训练源码 dirty: true
+JIT SHA-256: c0a4cc3321b0de885007a957df4a2fb059db7fc3eb38ffd292c97a1a138f87e9
+ONNX SHA-256: d0b9c0ffe826617a01f024840ed87b266e16d910283c51073234c325d2317938
+
+训练参数:
+{
+  "control": {
+    "action_terms": [
+      {
+        "joints": [
+          "right_hip_joint",
+          "left_hip_joint",
+          "right_thigh_joint",
+          "left_thigh_joint",
+          "right_shank_joint",
+          "left_shank_joint",
+          "right_foot_joint",
+          "left_foot_joint"
+        ],
+        "name": "joint_pos",
+        "scale": 0.25,
+        "target_clip": [
+          -100.0,
+          100.0
+        ],
+        "use_default_offset": true
+      },
+      {
+        "joints": [
+          "right_wheel_joint",
+          "left_wheel_joint"
+        ],
+        "name": "joint_vel",
+        "scale": 1.0,
+        "target_clip": [
+          -100.0,
+          100.0
+        ],
+        "use_default_offset": true
+      }
+    ],
+    "command_ranges": {
+      "ang_vel_z": [
+        -0.5,
+        0.5
+      ],
+      "lin_vel_x": [
+        -0.8,
+        0.8
+      ],
+      "lin_vel_y": [
+        -0.0,
+        0.0
+      ]
+    },
+    "decimation": 4,
+    "default_joint_position_rad": {
+      "left_foot_joint": 0.4712,
+      "left_hip_joint": 0.0,
+      "left_shank_joint": 2.234,
+      "left_thigh_joint": 0.4363,
+      "left_wheel_joint": 0.0,
+      "right_foot_joint": -0.4712,
+      "right_hip_joint": 0.0,
+      "right_shank_joint": -2.234,
+      "right_thigh_joint": -0.4363,
+      "right_wheel_joint": 0.0
+    },
+    "default_joint_velocity_rad_s": 0.0,
+    "frequency_hz": 50.0,
+    "physics_dt_s": 0.005
+  },
+  "onnx": {
+    "batch_contract": "static_batch_1",
+    "input_dtype": "float32",
+    "input_name": "obs",
+    "input_shape": [
+      1,
+      410
+    ],
+    "opset_version": 17,
+    "output_dtype": "float32",
+    "output_name": "actions",
+    "output_shape": [
+      1,
+      10
+    ],
+    "profile": "static_batch_1_simplified",
+    "simplified": true
+  },
+  "policy_input": {
+    "gait_frequency_hz": 1.25,
+    "gait_velocity_command_norm_threshold": 0.1,
+    "history_frames": 10,
+    "history_order": "oldest_to_newest",
+    "joint_column_order": [
+      "right_hip_joint",
+      "left_hip_joint",
+      "right_thigh_joint",
+      "left_thigh_joint",
+      "right_shank_joint",
+      "left_shank_joint",
+      "right_foot_joint",
+      "left_foot_joint",
+      "right_wheel_joint",
+      "left_wheel_joint"
+    ],
+    "mode": "student",
+    "per_frame": [
+      {
+        "scale": 0.25,
+        "term": "base_ang_vel",
+        "width": 3
+      },
+      {
+        "scale": 1.0,
+        "term": "projected_gravity",
+        "width": 3
+      },
+      {
+        "scale": 1.0,
+        "term": "velocity_commands",
+        "width": 3
+      },
+      {
+        "scale": 1.0,
+        "term": "joint_pos",
+        "width": 10
+      },
+      {
+        "scale": 0.05,
+        "term": "joint_vel",
+        "width": 10
+      },
+      {
+        "scale": 1.0,
+        "term": "actions",
+        "width": 10
+      },
+      {
+        "scale": 1.0,
+        "term": "gait_phase",
+        "width": 2
+      }
+    ],
+    "reset_fill": "repeat_first_post_reset_frame",
+    "tensor_contract": {
+      "actor_input_order": [
+        "current_obs",
+        "code_vel",
+        "hist_latent"
+      ],
+      "history_contract": "flat_time_major_history",
+      "normalization_contract": "current_frame_only",
+      "reset_contract": "environment_history_reset"
+    },
+    "wheel_position_observation": "Wheel position columns are zero before observation noise."
+  },
+  "training": {
+    "actor": {
+      "activation": "elu",
+      "actor_hidden_dims": [
+        512,
+        256,
+        128
+      ],
+      "actor_obs_normalization": false,
+      "class_name": "ActorCriticROA",
+      "critic_hidden_dims": [
+        512,
+        256,
+        128
+      ],
+      "critic_obs_normalization": false,
+      "init_noise_std": 1.0,
+      "noise_std_type": "scalar",
+      "priv_encoder_dims": [
+        64,
+        20
+      ],
+      "state_dependent_std": false,
+      "use_velocity_estimation": true,
+      "vel_offset": 41
+    },
+    "argv": [
+      "python",
+      "scripts/reinforcement_learning/rsl_rl/train.py",
+      "--task=RobotLab-Isaac-Velocity-Flat-LW-leg-Roa-v0",
+      "--log_project_name=LW_leg_locomotion_roa",
+      "--logger=wandb",
+      "--num_envs=4096",
+      "--headless"
+    ],
+    "completed_iterations": 50000,
+    "device": "cuda:0",
+    "dirty_paths_at_training": [
+      "source/robot_lab/robot_lab/tasks/manager_based/locomotion/velocity/config/LW/LW_Leg/flat_env_cfg.py"
+    ],
+    "experiment_name": "LW_leg_flat_roa",
+    "host_id": "server",
+    "joint_pos_penalty_weight": -1.0,
+    "logger": "wandb",
+    "max_iterations": 50000,
+    "num_envs": 4096,
+    "num_steps_per_env": 24,
+    "ppo": {
+      "clip_param": 0.2,
+      "dagger_update_freq": 20,
+      "estimated_velocity_schedule": [
+        0.0,
+        1.0,
+        2000,
+        3000
+      ],
+      "gamma": 0.99,
+      "lam": 0.95,
+      "learning_rate": 0.001,
+      "num_learning_epochs": 5,
+      "num_mini_batches": 4,
+      "schedule": "adaptive",
+      "symmetry_cfg": {
+        "data_augmentation_func": "robot_lab.tasks.manager_based.locomotion.velocity.mdp.symmetry.lw_leg:compute_roa_symmetric_states",
+        "mirror_loss_coeff": 0.1,
+        "use_data_augmentation": true,
+        "use_mirror_loss": true
+      }
+    },
+    "resume": false,
+    "run_id": "2026-11-24_14-51-42",
+    "run_name": "",
+    "saved_yaml": {
+      "agent": {
+        "path": "/home/server/liufengrong/robot_lab/logs/rsl_rl/LW_leg_flat_roa/2026-11-24_14-51-42/params/agent.yaml",
+        "sha256": "6c4f780c20b34e10a17e595bfa9e9a54cb2ee16f807b558acc8be4f57b169b1e"
+      },
+      "environment": {
+        "path": "/home/server/liufengrong/robot_lab/logs/rsl_rl/LW_leg_flat_roa/2026-11-24_14-51-42/params/env.yaml",
+        "sha256": "935676a70c708063f3c44082a9a02e0971137f84b241e24a85e0994a0a9d88f8"
+      }
+    },
+    "seed": 42,
+    "training_diff_sha256": "9f5cff47ba846c0955598ef07a2907afa79b5452aeb2c218a3d92c4e47f78ce5"
+  }
+}
+
+评估证据:
+- /home/server/liufengrong/robot_lab/learnings/policy_tuning/RobotLab-Isaac-Velocity-Flat-LW-leg-Roa-v0/2026-11-24_14-51-42/evaluations/flat-leg-roa-server-49999-20261125-001/raw/stand-a01/result.json
+- /home/server/liufengrong/robot_lab/learnings/policy_tuning/RobotLab-Isaac-Velocity-Flat-LW-leg-Roa-v0/2026-11-24_14-51-42/evaluations/flat-leg-roa-server-49999-20261125-001/raw/forward-a01/result.json
+- /home/server/liufengrong/robot_lab/learnings/policy_tuning/RobotLab-Isaac-Velocity-Flat-LW-leg-Roa-v0/2026-11-24_14-51-42/evaluations/flat-leg-roa-server-49999-20261125-001/raw/backward-a01/result.json
+- /home/server/liufengrong/robot_lab/learnings/policy_tuning/RobotLab-Isaac-Velocity-Flat-LW-leg-Roa-v0/2026-11-24_14-51-42/evaluations/flat-leg-roa-server-49999-20261125-001/raw/turn-left-a01/result.json
+- /home/server/liufengrong/robot_lab/learnings/policy_tuning/RobotLab-Isaac-Velocity-Flat-LW-leg-Roa-v0/2026-11-24_14-51-42/evaluations/flat-leg-roa-server-49999-20261125-001/raw/turn-right-a01/result.json
+- /home/server/liufengrong/robot_lab/learnings/policy_tuning/RobotLab-Isaac-Velocity-Flat-LW-leg-Roa-v0/2026-11-24_14-51-42/evaluations/flat-leg-roa-server-49999-20261125-001/raw/forward-left-a01/result.json
+- /home/server/liufengrong/robot_lab/learnings/policy_tuning/RobotLab-Isaac-Velocity-Flat-LW-leg-Roa-v0/2026-11-24_14-51-42/evaluations/flat-leg-roa-server-49999-20261125-001/raw/forward-right-a01/result.json
+- /home/server/liufengrong/robot_lab/learnings/policy_tuning/RobotLab-Isaac-Velocity-Flat-LW-leg-Roa-v0/2026-11-24_14-51-42/evaluations/flat-leg-roa-server-49999-20261125-001/raw/forward-030-a01/result.json
+- /home/server/liufengrong/robot_lab/learnings/policy_tuning/RobotLab-Isaac-Velocity-Flat-LW-leg-Roa-v0/2026-11-24_14-51-42/evaluations/flat-leg-roa-server-49999-20261125-001/raw/turn-left-extended-a01/result.json
+- /home/server/liufengrong/robot_lab/learnings/policy_tuning/RobotLab-Isaac-Velocity-Flat-LW-leg-Roa-v0/2026-11-24_14-51-42/evaluations/flat-leg-roa-server-training-distribution-20261125-001/raw/trained-randomization-32-a01/result.json
+
+人工说明:
+本机 LW 双足平地速度跟踪策略。训练从 2026-11-24 14:51:42 开始，共完成 50,000 轮，保存文件为 model_49999.pt。
+策略以 50 Hz 运行。每帧 41 个观测，按时间从旧到新排列 10 帧。复位后的第一帧填满历史。前 8 个动作控制腿部关节位置，后 2 个控制右、左轮速度。
+单种子 9 个平地指令场景各运行 20 秒，均完成且无复位。前进与后退指令为 +0.4 和 −0.4 m/s，稳态实测 +0.427 和 −0.334 m/s。原地左、右转指令为 ±0.5 rad/s，实测 +0.118 和 −0.092 rad/s，转向跟踪偏弱。
+训练分布测试使用 32 个环境，共 64,000 个环境步，出现 62 次正常超时和 2 次非法接触终止。左脚关节速度峰值 33.44 rad/s，训练配置上限为 10 rad/s。
+导出比对覆盖初始、复位前、复位后和末步，共 8 个样本。与原生 CPU 策略的最大绝对动作误差为 TorchScript 0、ONNX 1.31×10⁻⁶。
+
+仅可进入受监督实物测试；未经实物验证，不代表 hardware-ready。
