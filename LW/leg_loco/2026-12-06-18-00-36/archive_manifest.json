@@ -1,0 +1,741 @@
+{
+  "algorithm": "CommandConditionedAMPPPO",
+  "archive_authorized": true,
+  "archive_path": "/home/server/liufengrong/policy_storage/LW/leg_loco/2026-12-06-18-00-36",
+  "artifacts": {
+    "jit": {
+      "path": "/home/server/liufengrong/robot_lab/learnings/policy_tuning/RobotLab-Isaac-Velocity-Flat-LW-leg-CommandAmp-v0/2026-12-06_18-00-36/evidence/export/commandamp-50000-20261207-001/policy.pt",
+      "sha256": "39e62faf1d66f74e4cc22c53e87f7445c9b767536bd489c7b184080b7af6f8e0"
+    },
+    "onnx": {
+      "path": "/home/server/liufengrong/robot_lab/learnings/policy_tuning/RobotLab-Isaac-Velocity-Flat-LW-leg-CommandAmp-v0/2026-12-06_18-00-36/evidence/export/commandamp-50000-20261207-001/policy.onnx",
+      "sha256": "b21191f003a08ba2856839e806be04b219d9a9ec15c112da9661b17ff9277adc"
+    }
+  },
+  "collection": "LW/leg_loco",
+  "description_notes": "训练于 2026-12-06 18:00:36 启动，训练提交 1be3652a，评估与导出提交 5f1abf85。相对 12 月 5 日 19:21 模型，步态相位奖励从 2.0 提至 3.5，腾空奖励从 0.50 降至 0.25。在同初态 +0.35 m/s 直行仿真中，实得速度从 0.307 升至 0.321 m/s，左右接触时长绝对差从 81.0 降至 59.6 ms；单支撑时左右膝力矩幅值绝对差由 3.30 增至 4.07 N·m。随机指令跟踪、倒走与中等幅度原地转向较上一轮减弱。适合作为低速直行的仿真对照。尚无本策略实机记录。",
+  "evaluation": {
+    "batches": [
+      {
+        "path": "/home/server/liufengrong/robot_lab/learnings/policy_tuning/RobotLab-Isaac-Velocity-Flat-LW-leg-CommandAmp-v0/2026-12-06_18-00-36/evaluations/commandamp-round-compare-20261207-001/manifest.json",
+        "sha256": "7e500e2ab3302e3942cd85ca3fe843d0c1c11b69736698bd4475dc3985a6cf08"
+      },
+      {
+        "path": "/home/server/liufengrong/robot_lab/learnings/policy_tuning/RobotLab-Isaac-Velocity-Flat-LW-leg-CommandAmp-v0/2026-12-06_18-00-36/evaluations/commandamp-training-gait-comparison-20261207-001/manifest.json",
+        "sha256": "c12cdb333215664f80795eea0cbc3cff01ae96f9a1ce77232acc8fa9946adfc3"
+      }
+    ],
+    "measurements": {
+      "fixed-commands": {
+        "path": "/home/server/liufengrong/robot_lab/learnings/policy_tuning/RobotLab-Isaac-Velocity-Flat-LW-leg-CommandAmp-v0/2026-12-06_18-00-36/evidence/comparison/fixed-commands.csv",
+        "sha256": "625370226e43381c048c5f4248bbbaf329a49ebd7e29e6774b304925bffb7e08"
+      },
+      "fixed-grid": {
+        "path": "/home/server/liufengrong/robot_lab/learnings/policy_tuning/RobotLab-Isaac-Velocity-Flat-LW-leg-CommandAmp-v0/2026-12-06_18-00-36/evidence/comparison/paired-grid.json",
+        "sha256": "ac586744cf1eae5c5267ea3bcb384a9fecc23f23b3281bac45cc5758b50da1ab"
+      },
+      "native-comparison": {
+        "path": "/home/server/liufengrong/robot_lab/learnings/policy_tuning/RobotLab-Isaac-Velocity-Flat-LW-leg-CommandAmp-v0/2026-12-06_18-00-36/evidence/comparison/native-comparison.json",
+        "sha256": "cd44080ab010b1669ae97dc673fe8d3c9b84d3ea613d1fcc7ea03b2bde0a554b"
+      },
+      "release-replay": {
+        "path": "/home/server/liufengrong/robot_lab/learnings/policy_tuning/RobotLab-Isaac-Velocity-Flat-LW-leg-CommandAmp-v0/2026-12-06_18-00-36/evidence/release-replay/metrics.json",
+        "sha256": "74c4b307f59b936fed81933663e232b1f0a9595c41acbd75f98282d0c51ce817"
+      },
+      "source-identity": {
+        "path": "/home/server/liufengrong/robot_lab/learnings/policy_tuning/RobotLab-Isaac-Velocity-Flat-LW-leg-CommandAmp-v0/2026-12-06_18-00-36/evidence/training/source-identity.json",
+        "sha256": "bd748c44ef28ffde3c0dd73ecc0b85ce7f200c3eee8d8ba55c40c625c8a614ac"
+      },
+      "training-windows": {
+        "path": "/home/server/liufengrong/robot_lab/learnings/policy_tuning/RobotLab-Isaac-Velocity-Flat-LW-leg-CommandAmp-v0/2026-12-06_18-00-36/evidence/training/reward-windows.json",
+        "sha256": "fd3f2547087c0ec54333f9df492eff4dd75dfa00b6d62f023af537629231351a"
+      }
+    },
+    "report": {
+      "path": "/home/server/liufengrong/robot_lab/learnings/policy_tuning/RobotLab-Isaac-Velocity-Flat-LW-leg-CommandAmp-v0/2026-12-06_18-00-36/evaluations/commandamp-training-gait-comparison-20261207-001/report.md",
+      "sha256": "2d8d37f67a4cb797e61a1353726bc0f10188f4dc56e7d275662c4d85ac3b2ccc"
+    },
+    "results": [
+      {
+        "path": "/home/server/liufengrong/robot_lab/learnings/policy_tuning/RobotLab-Isaac-Velocity-Flat-LW-leg-CommandAmp-v0/2026-12-06_18-00-36/evaluations/commandamp-round-compare-20261207-001/raw/native-natural-42-a01/result.json",
+        "sha256": "441ac4747add480572084f070d4ebc43059be122243ddeb882ebfc6bf200160c"
+      },
+      {
+        "path": "/home/server/liufengrong/robot_lab/learnings/policy_tuning/RobotLab-Isaac-Velocity-Flat-LW-leg-CommandAmp-v0/2026-12-06_18-00-36/evaluations/commandamp-round-compare-20261207-001/raw/native-turn-42-a01/result.json",
+        "sha256": "0f43e9a9e407b1d10bf356664c77aa41c0d9c4b2cbd28567832395adb215ecac"
+      }
+    ]
+  },
+  "export_receipt": {
+    "path": "/home/server/liufengrong/robot_lab/learnings/policy_tuning/RobotLab-Isaac-Velocity-Flat-LW-leg-CommandAmp-v0/2026-12-06_18-00-36/evidence/export/commandamp-50000-20261207-001/receipt.json",
+    "sha256": "66bbec8ecb5c0967f3229ac67053328fd0c224cb81cfb49d5454f863690cdb60"
+  },
+  "hardware_boundary": "仅可进入受监督实物测试；未经实物验证，不代表 hardware-ready。",
+  "hardware_ready": false,
+  "parameters": {
+    "control": {
+      "actions_in_output_order": [
+        {
+          "joints": [
+            "right_hip_joint",
+            "left_hip_joint",
+            "right_thigh_joint",
+            "left_thigh_joint",
+            "right_shank_joint",
+            "left_shank_joint",
+            "right_foot_joint",
+            "left_foot_joint"
+          ],
+          "name": "joint_pos",
+          "scale": 0.25,
+          "target_clip": [
+            -100.0,
+            100.0
+          ],
+          "target_units": "rad",
+          "use_default_offset": true
+        },
+        {
+          "joints": [
+            "right_wheel_joint",
+            "left_wheel_joint"
+          ],
+          "name": "joint_vel",
+          "scale": 1.0,
+          "target_clip": [
+            -100.0,
+            100.0
+          ],
+          "target_units": "rad/s",
+          "use_default_offset": true
+        }
+      ],
+      "command_ranges": {
+        "ang_vel_z": [
+          -0.35,
+          0.35
+        ],
+        "lin_vel_x": [
+          -0.8,
+          0.8
+        ],
+        "lin_vel_y": [
+          0.0,
+          0.0
+        ]
+      },
+      "control_frequency_hz": 50.0,
+      "control_period_s": 0.02,
+      "decimation": 4,
+      "episode_length_s": 20.0,
+      "nominal_joint_positions_rad_in_policy_order": [
+        0.0,
+        0.0,
+        -0.4363,
+        0.4363,
+        -2.234,
+        2.234,
+        -0.4712,
+        0.4712,
+        0.0,
+        0.0
+      ],
+      "nominal_joint_velocity_rad_s": 0.0,
+      "physics_dt_s": 0.005,
+      "runner_clip_actions": null
+    },
+    "onnx": {
+      "contract": {
+        "batch_contract": "static_batch_1",
+        "input_dtype": "float32",
+        "input_name": "obs",
+        "opset_version": 17,
+        "output_dtype": "float32",
+        "output_name": "actions",
+        "profile": "static_batch_1_simplified",
+        "simplified": true
+      },
+      "input_shape": [
+        1,
+        410
+      ],
+      "output_shape": [
+        1,
+        10
+      ],
+      "post_simplify_node_count": 13,
+      "pre_simplify_node_count": 13,
+      "simplifier_check": true
+    },
+    "policy_input": {
+      "actor_obs_normalization": false,
+      "command_axes": [
+        "vx",
+        "vy",
+        "wz"
+      ],
+      "dtype": "float32",
+      "flattening": "每帧内先按单帧特征顺序拼接，再由最旧帧到当前帧展平。第 t 帧的首索引为 41 × t，t 取 0 至 9。",
+      "frame_width": 41,
+      "gait_phase": {
+        "encoding": [
+          "sin(2*pi*f*t)",
+          "cos(2*pi*f*t)"
+        ],
+        "frequency_hz": 1.25,
+        "stand_encoding": [
+          0,
+          0
+        ],
+        "stand_if_raw_command_norm_lte": 0.1,
+        "time_base": "t = episode_control_steps * control_period_s"
+      },
+      "history_length": 10,
+      "joint_order_position_velocity": [
+        "right_hip_joint",
+        "left_hip_joint",
+        "right_thigh_joint",
+        "left_thigh_joint",
+        "right_shank_joint",
+        "left_shank_joint",
+        "right_foot_joint",
+        "left_foot_joint",
+        "right_wheel_joint",
+        "left_wheel_joint"
+      ],
+      "joint_pos_zero_mask_before_training_noise": [
+        "right_wheel_joint",
+        "left_wheel_joint"
+      ],
+      "layout": "time_first",
+      "reset": "回合重置时上一动作清零，首个观测帧填充十个位置。后续每个控制周期移除最旧帧，追加新的完整帧。仅更换速度指令时延续历史和回合时钟。",
+      "shape": [
+        1,
+        410
+      ],
+      "slices_relative_to": "single_frame",
+      "term_order_and_slices": [
+        {
+          "clip_before_scaling": [
+            -100.0,
+            100.0
+          ],
+          "end_index_exclusive": 3,
+          "name": "base_ang_vel",
+          "per_frame_width": 3,
+          "scale": 0.25,
+          "source": "isaaclab.envs.mdp.observations:base_ang_vel",
+          "start_index_inclusive": 0
+        },
+        {
+          "clip_before_scaling": [
+            -100.0,
+            100.0
+          ],
+          "end_index_exclusive": 6,
+          "name": "projected_gravity",
+          "per_frame_width": 3,
+          "scale": 1.0,
+          "source": "isaaclab.envs.mdp.observations:projected_gravity",
+          "start_index_inclusive": 3
+        },
+        {
+          "clip_before_scaling": [
+            -100.0,
+            100.0
+          ],
+          "end_index_exclusive": 9,
+          "name": "velocity_commands",
+          "per_frame_width": 3,
+          "scale": 1.0,
+          "source": "robot_lab.tasks.manager_based.locomotion.velocity.mdp.observations:generated_commands",
+          "start_index_inclusive": 6
+        },
+        {
+          "clip_before_scaling": [
+            -100.0,
+            100.0
+          ],
+          "end_index_exclusive": 19,
+          "name": "joint_pos",
+          "per_frame_width": 10,
+          "scale": 1.0,
+          "source": "robot_lab.tasks.manager_based.locomotion.velocity.mdp.observations:joint_pos_rel_without_wheel",
+          "start_index_inclusive": 9
+        },
+        {
+          "clip_before_scaling": [
+            -100.0,
+            100.0
+          ],
+          "end_index_exclusive": 29,
+          "name": "joint_vel",
+          "per_frame_width": 10,
+          "scale": 0.05,
+          "source": "isaaclab.envs.mdp.observations:joint_vel_rel",
+          "start_index_inclusive": 19
+        },
+        {
+          "clip_before_scaling": [
+            -100.0,
+            100.0
+          ],
+          "end_index_exclusive": 39,
+          "name": "actions",
+          "per_frame_width": 10,
+          "scale": 1.0,
+          "source": "isaaclab.envs.mdp.observations:last_action",
+          "start_index_inclusive": 29
+        },
+        {
+          "clip_before_scaling": null,
+          "end_index_exclusive": 41,
+          "name": "gait_phase",
+          "per_frame_width": 2,
+          "scale": 1.0,
+          "source": "robot_lab.tasks.manager_based.locomotion.velocity.mdp.observations:get_gait_phase_from_param_with_mask",
+          "start_index_inclusive": 39
+        }
+      ]
+    },
+    "training": {
+      "agent_yaml": {
+        "path": "/home/server/liufengrong/robot_lab/logs/rsl_rl/LW_leg_flat_command_amp_velocity/2026-12-06_18-00-36/params/agent.yaml",
+        "sha256": "fbc2b1070e7d8c6568cfb815de48696144bbc57166cc8564d394d9aa297e69e7"
+      },
+      "amp_reward_coef": 2.0,
+      "amp_task_reward_lerp": 0.3,
+      "argv": [
+        "python",
+        "scripts/reinforcement_learning/rsl_rl/train.py",
+        "--task=RobotLab-Isaac-Velocity-Flat-LW-leg-CommandAmp-v0",
+        "--log_project_name=LW_leg_locomotion_command_amp",
+        "--logger=wandb",
+        "--num_envs=4096",
+        "--headless"
+      ],
+      "command_resampling_seconds": [
+        10,
+        10
+      ],
+      "env_yaml": {
+        "path": "/home/server/liufengrong/robot_lab/logs/rsl_rl/LW_leg_flat_command_amp_velocity/2026-12-06_18-00-36/params/env.yaml",
+        "sha256": "d7e56b70550d382da7f196d0aa10d32b063ae3e9aa3b323b35cddca3808324ed"
+      },
+      "feet_distance_y_exp_std": 0.35,
+      "iterations": 50000,
+      "launch_script": "bash scripts/start_command_amp.sh",
+      "min_lateral_foot_width_m": 0.36,
+      "num_envs": 4096,
+      "num_steps_per_env": 24,
+      "reward_weights": {
+        "action_rate_l2": -0.2,
+        "action_smoothness": -0.075,
+        "ang_vel_xy_l2": -0.2,
+        "base_height_l2": -10.0,
+        "bipedal_gait_reward": 3.5,
+        "feet_air_time": 0.25,
+        "feet_clearance": 1.0,
+        "feet_distance_y_exp": 3.0,
+        "feet_impact_reduction": -0.0025,
+        "feet_landing_vel": -0.25,
+        "feet_lateral_distance_penalty": -50.0,
+        "feet_slide": -0.25,
+        "flat_orientation_l2": -8.0,
+        "is_terminated": -200.0,
+        "joint_acc_l2": -2.5e-07,
+        "joint_acc_wheel_l2": -1.5e-07,
+        "joint_deviation_hip": -1.0,
+        "joint_pos_limits": -2.0,
+        "joint_power": -2e-05,
+        "joint_torques_l2": -1.25e-05,
+        "joint_torques_wheel_l2": -0.00016,
+        "joint_vel_l2": -5e-05,
+        "joint_vel_wheel_l2": -0.005,
+        "keep_alive": 0.15,
+        "lin_vel_z_l2": -2.0,
+        "stand_still": -3.0,
+        "stop_motion": -3.0,
+        "track_ang_vel_z_exp": 6.0,
+        "track_lin_vel_xy_exp": 7.5,
+        "undesired_contacts": -5.0
+      },
+      "seed": 42,
+      "source_snapshot": {
+        "commit_at_launch": "1be3652a19b71457222b5f4fab188f82e763d4cc",
+        "evaluation_source_commit": "5f1abf857171f3a77aa3337a276b1b05c3c1920b",
+        "recorded_diff": {
+          "path": "/home/server/liufengrong/robot_lab/logs/rsl_rl/LW_leg_flat_command_amp_velocity/2026-12-06_18-00-36/git/robot_lab.diff",
+          "sha256": "c5036f565133551c80314001117e9da35feaacbc637028c41313ab0e26903293"
+        },
+        "tracked_training_files_modified_at_launch": false
+      }
+    },
+    "training_critic": {
+      "feet_pos_in_body": "左右足端在机身坐标系下的位置，每帧共 6 维。",
+      "frame_width": 50,
+      "history_length": 10,
+      "input_width": 500,
+      "privileged_velocity": "航向系下 base_link 原点的三维线速度。"
+    },
+    "velocity_estimation": {
+      "class": "CommandAmpVelocityActorCritic",
+      "enabled": true,
+      "hidden_dims": [
+        128,
+        64
+      ],
+      "output": "航向坐标系基座线速度 vx、vy、vz。估计器已包含在导出策略内，部署输入为 10 帧观测历史。"
+    }
+  },
+  "runner": "OnPolicyRunnerAmp",
+  "selected_checkpoint": {
+    "iteration": 50000,
+    "path": "/home/server/liufengrong/robot_lab/logs/rsl_rl/LW_leg_flat_command_amp_velocity/2026-12-06_18-00-36/model_50000.pt",
+    "sha256": "5499b18ba25204480a6ece9ed41208500f9bc8706e0f1ce78f56a6bdbc6ce07e"
+  },
+  "source": {
+    "commit": "5f1abf857171f3a77aa3337a276b1b05c3c1920b",
+    "dirty": false
+  },
+  "storage_root": "/home/server/liufengrong/policy_storage",
+  "task": "RobotLab-Isaac-Velocity-Flat-LW-leg-CommandAmp-v0",
+  "validated_export": {
+    "export": {
+      "checkpoint_id": "model_50000",
+      "export_id": "commandamp-50000-20261207-001",
+      "run_id": "2026-12-06_18-00-36",
+      "runner": "OnPolicyRunnerAmp",
+      "task": "RobotLab-Isaac-Velocity-Flat-LW-leg-CommandAmp-v0"
+    },
+    "inputs": {
+      "checkpoint": {
+        "checkpoint_id": "model_50000",
+        "iteration": 50000,
+        "path": "/home/server/liufengrong/robot_lab/logs/rsl_rl/LW_leg_flat_command_amp_velocity/2026-12-06_18-00-36/model_50000.pt",
+        "sha256": "5499b18ba25204480a6ece9ed41208500f9bc8706e0f1ce78f56a6bdbc6ce07e",
+        "size_bytes": 21708113
+      },
+      "checkpoint_selection": {
+        "path": "/home/server/liufengrong/robot_lab/learnings/policy_tuning/RobotLab-Isaac-Velocity-Flat-LW-leg-CommandAmp-v0/2026-12-06_18-00-36/evidence/checkpoint_selection/selection-commandamp-50000-20261207-001.json",
+        "selection_id": "commandamp-50000-20261207-001",
+        "sha256": "35c6840a89c30e1d01b60662274d5b947f11d1c22ec596936cf841c649c2b0fc"
+      },
+      "effective_config": {
+        "effective_config_fingerprint": "fdbdc349d03d20d789cd4c73c3b667dddb6a25b2bc9f1fe1914c2665a2431eeb",
+        "path": "/home/server/liufengrong/robot_lab/learnings/policy_tuning/RobotLab-Isaac-Velocity-Flat-LW-leg-CommandAmp-v0/2026-12-06_18-00-36/provenance/config-803b2d3e7563319fa85919a3c49b2bdffbf51ba83a8af98bdb1fdd8486b40859.json",
+        "reward_fingerprint": "a1b616f9c6cf165e56724e4bc1ea47755de03d64232bf8457ab90a58fd4270ac",
+        "sha256": "803b2d3e7563319fa85919a3c49b2bdffbf51ba83a8af98bdb1fdd8486b40859"
+      },
+      "onnx_export_contract": {
+        "batch_contract": "static_batch_1",
+        "input_dtype": "float32",
+        "input_name": "obs",
+        "opset_version": 17,
+        "output_dtype": "float32",
+        "output_name": "actions",
+        "profile": "static_batch_1_simplified",
+        "simplified": true
+      },
+      "parity_contract": {
+        "max_abs_action_error": 1e-05,
+        "minimum_parity_samples": 8,
+        "num_envs": 1,
+        "parity_steps": 8,
+        "required_boundaries": [
+          "initial",
+          "pre_reset",
+          "post_reset",
+          "final"
+        ],
+        "reset_step": 4,
+        "seed": 42
+      },
+      "run_identity": {
+        "document": {
+          "algorithm": "CommandConditionedAMPPPO",
+          "backend": "rsl_rl",
+          "config_files": [
+            {
+              "path": "rsl_rl/rsl_rl/algorithms/amp_ppo.py",
+              "sha256": "577f3103b321f1d39cfd5581a24ee3ea4dbc813cc7953ba5999a9b8765e12ba1"
+            },
+            {
+              "path": "rsl_rl/rsl_rl/algorithms/command_conditioned_amp_ppo.py",
+              "sha256": "98fa996e6706af430c03bdd3a752a678317e333b8131ecb8da2514c0f5914846"
+            },
+            {
+              "path": "rsl_rl/rsl_rl/modules/__init__.py",
+              "sha256": "fadaccc4c6747c9763da086af3cbd9e15d53fbeaa2d469191a4b4b431bf7362a"
+            },
+            {
+              "path": "rsl_rl/rsl_rl/modules/actor_critic.py",
+              "sha256": "12e8124ea5f75bd2bc79bb35f02d760b90249c9a8fcee1d6f7ef30d55f94c43e"
+            },
+            {
+              "path": "rsl_rl/rsl_rl/modules/actor_critic_command_amp.py",
+              "sha256": "b5935d4b9dbcb22695e27c708ed2ea9c1b25f5afc1db437ecadd364b1fb30829"
+            },
+            {
+              "path": "rsl_rl/rsl_rl/modules/discriminator.py",
+              "sha256": "4aacc03bc0b47563e4e579803b6e2b7dce0bf53599665a06d5c8529323ae3d19"
+            },
+            {
+              "path": "rsl_rl/rsl_rl/runners/on_policy_runner_amp.py",
+              "sha256": "a2a7bdd7f99b4579318580709f1c211372f548fbf95b561f9e1885b981443871"
+            },
+            {
+              "path": "rsl_rl/rsl_rl/storage/replay_buffer.py",
+              "sha256": "e3740483cf89193da1adde4d79c2f701030f0d2204b6f20c37c67e748dfbc366"
+            },
+            {
+              "path": "rsl_rl/rsl_rl/utils/command_amp_loader.py",
+              "sha256": "20f5da4c63d93434a70e7d472b02d6460650472fc4acdc3338a38bef6a9e4005"
+            },
+            {
+              "path": "scripts/reinforcement_learning/rsl_rl/cli_args.py",
+              "sha256": "2157a09501d793778420a9b1e934851b6622cdf165f1e4549cb134dd081d7640"
+            },
+            {
+              "path": "scripts/reinforcement_learning/rsl_rl/train.py",
+              "sha256": "95a4a317d71089d9658b85a8048c857fe3990ff5fbf8a558d5e258fdd308f808"
+            },
+            {
+              "path": "scripts/start_command_amp.sh",
+              "sha256": "e4f654395b1451cab1e3bf5b9fa5a8164fddc7f462f10395bfa9d551b08cc27d"
+            },
+            {
+              "path": "source/robot_lab/robot_lab/assets/LW.py",
+              "sha256": "efecd732278bd1e269ae6ccef49667a51751956594cd900ae1f3ed6a75089ec2"
+            },
+            {
+              "path": "source/robot_lab/robot_lab/datasets/LW/lw_grid153_125hz_tracking_002_heading_velocity/SHA256SUMS",
+              "sha256": "207112567fa5a31e862f3882205d6d45e4822570cfde09c81c12f16bf9d21f44"
+            },
+            {
+              "path": "source/robot_lab/robot_lab/tasks/manager_based/locomotion/velocity/config/LW/LW_Leg/__init__.py",
+              "sha256": "3fe89a1738d8a7ff3647ac18d942068589eac90be76512bbe6754eb4eda1cac0"
+            },
+            {
+              "path": "source/robot_lab/robot_lab/tasks/manager_based/locomotion/velocity/config/LW/LW_Leg/agents/rsl_rl_amp_cfg.py",
+              "sha256": "fdb6bb512911c30fd89c5cc62fba7afd204487fa2b918a24b52f32d99954b93e"
+            },
+            {
+              "path": "source/robot_lab/robot_lab/tasks/manager_based/locomotion/velocity/config/LW/LW_Leg/flat_env_cfg.py",
+              "sha256": "acfddb360815d68c1d701578c5eed7fc682a4e4ba8e846b564c638c8f924ad31"
+            },
+            {
+              "path": "source/robot_lab/robot_lab/tasks/manager_based/locomotion/velocity/config/LW/LW_Leg/rough_env_cfg.py",
+              "sha256": "8f24057abdc789dfc7a99334fbc92070b58e6e2bbe9a0be0ed044fae2bf2d80d"
+            },
+            {
+              "path": "source/robot_lab/robot_lab/tasks/manager_based/locomotion/velocity/mdp/commands.py",
+              "sha256": "cbef0be6f54f1310b1aad67dff32a8d9374570b428cc5ab55e116704b5ba9b59"
+            },
+            {
+              "path": "source/robot_lab/robot_lab/tasks/manager_based/locomotion/velocity/mdp/curriculums.py",
+              "sha256": "3d059fe3fc5d137002b17281a5612a12b2268576457dae93e3899c2dce84c79b"
+            },
+            {
+              "path": "source/robot_lab/robot_lab/tasks/manager_based/locomotion/velocity/mdp/foot_rewards.py",
+              "sha256": "3e1379bd0fe150b0c430b92211675b61e7192bc5a2c46c6b220d4ebfab85b00c"
+            },
+            {
+              "path": "source/robot_lab/robot_lab/tasks/manager_based/locomotion/velocity/mdp/observations.py",
+              "sha256": "7f99f99d5f5d40277d6fe19a03dfba7ef3310e6fd5b3041a156a99f287258cd8"
+            },
+            {
+              "path": "source/robot_lab/robot_lab/tasks/manager_based/locomotion/velocity/mdp/rewards.py",
+              "sha256": "6227327e1c37c10ddf25d3f5311994fe56b29fed9849700097e23bcb9652072c"
+            },
+            {
+              "path": "source/robot_lab/robot_lab/tasks/manager_based/locomotion/velocity/mdp/symmetry/lw_leg.py",
+              "sha256": "a14f495e220cbf556d722fe0871f09850390e6206c51bfccbabe754b8f97b3d3"
+            },
+            {
+              "path": "source/robot_lab/robot_lab/tasks/manager_based/locomotion/velocity/mdp/terrains/terrains_cfg.py",
+              "sha256": "f21b6a5494904f6fc399fd12cc4535a98d138854400ebbe6a5b89f5ed69a9a8f"
+            },
+            {
+              "path": "source/robot_lab/robot_lab/tasks/manager_based/locomotion/velocity/velocity_env_cfg.py",
+              "sha256": "950976673ae9543ad6c0c4f84d51975309a85633a255efa3ff67bee7ffc87330"
+            },
+            {
+              "path": "source/robot_lab/robot_lab/utils/wrappers/rsl_rl/rl_amp_cfg.py",
+              "sha256": "a763137f95f55f341789d1c393499a515e5976a1119bc2152ef26bc6e645747f"
+            }
+          ],
+          "host_id": "younghit",
+          "identity_sha256": "4156e198ca509c3d45512529d9b014ebd82222deea5a3f51f60c3368b668c3d9",
+          "run_id": "2026-12-06_18-00-36",
+          "runner": "OnPolicyRunnerAmp",
+          "seed": 42,
+          "source": {
+            "branch": "main",
+            "diff_sha256": null,
+            "dirty": false,
+            "dirty_paths": [],
+            "head": "5f1abf857171f3a77aa3337a276b1b05c3c1920b",
+            "patch_evidence": null,
+            "repository_root": "/home/server/liufengrong/robot_lab"
+          },
+          "task": "RobotLab-Isaac-Velocity-Flat-LW-leg-CommandAmp-v0",
+          "training": {
+            "command": [
+              "python",
+              "scripts/reinforcement_learning/rsl_rl/train.py",
+              "--task=RobotLab-Isaac-Velocity-Flat-LW-leg-CommandAmp-v0",
+              "--log_project_name=LW_leg_locomotion_command_amp",
+              "--logger=wandb",
+              "--num_envs=4096",
+              "--headless"
+            ],
+            "hydra_overrides": []
+          },
+          "version": 2
+        },
+        "identity_sha256": "4156e198ca509c3d45512529d9b014ebd82222deea5a3f51f60c3368b668c3d9",
+        "path": "/home/server/liufengrong/robot_lab/learnings/policy_tuning/RobotLab-Isaac-Velocity-Flat-LW-leg-CommandAmp-v0/2026-12-06_18-00-36/provenance/context-be2152c7970ff1f76b7d02f467e6d7b4207dbd63d8dab50d286fc879e8cc4450.json",
+        "sha256": "be2152c7970ff1f76b7d02f467e6d7b4207dbd63d8dab50d286fc879e8cc4450",
+        "size_bytes": 5817
+      },
+      "tensor_contract": {
+        "actor_input_order": [
+          "policy_history"
+        ],
+        "history_contract": "flat_time_major_history",
+        "normalization_contract": "backend_export_helper",
+        "reset_contract": "environment_history_reset"
+      }
+    },
+    "onnx_export": {
+      "contract": {
+        "batch_contract": "static_batch_1",
+        "input_dtype": "float32",
+        "input_name": "obs",
+        "opset_version": 17,
+        "output_dtype": "float32",
+        "output_name": "actions",
+        "profile": "static_batch_1_simplified",
+        "simplified": true
+      },
+      "input_shape": [
+        1,
+        410
+      ],
+      "output_shape": [
+        1,
+        10
+      ],
+      "post_simplify_node_count": 13,
+      "pre_simplify_node_count": 13,
+      "simplifier_check": true
+    },
+    "outputs": {
+      "jit": {
+        "path": "/home/server/liufengrong/robot_lab/learnings/policy_tuning/RobotLab-Isaac-Velocity-Flat-LW-leg-CommandAmp-v0/2026-12-06_18-00-36/evidence/export/commandamp-50000-20261207-001/policy.pt",
+        "sha256": "39e62faf1d66f74e4cc22c53e87f7445c9b767536bd489c7b184080b7af6f8e0",
+        "size_bytes": 1780782
+      },
+      "onnx": {
+        "path": "/home/server/liufengrong/robot_lab/learnings/policy_tuning/RobotLab-Isaac-Velocity-Flat-LW-leg-CommandAmp-v0/2026-12-06_18-00-36/evidence/export/commandamp-50000-20261207-001/policy.onnx",
+        "sha256": "b21191f003a08ba2856839e806be04b219d9a9ec15c112da9661b17ff9277adc",
+        "size_bytes": 1757881
+      }
+    },
+    "parity": {
+      "boundaries": [
+        {
+          "input_shape": [
+            1,
+            410
+          ],
+          "label": "initial",
+          "native_output_sha256": "826781986531ffec8bd474a51e76d783215bff2d36306948d1aed3c42bd734b0",
+          "observation_sha256": "c8e185dc3f5a918a90873b147cd620b2a7612a715ad71f52debd200b16b7818b",
+          "output_shape": [
+            1,
+            10
+          ],
+          "step": 0
+        },
+        {
+          "input_shape": [
+            1,
+            410
+          ],
+          "label": "pre_reset",
+          "native_output_sha256": "54c9332adbee296a3be9d8c61ba9709982ad9fae3aa19a73826e7d76c6e0fe62",
+          "observation_sha256": "876e04e03f4577c210e246a1d8e2d93066449e66658424e0921af794979850a2",
+          "output_shape": [
+            1,
+            10
+          ],
+          "step": 3
+        },
+        {
+          "input_shape": [
+            1,
+            410
+          ],
+          "label": "post_reset",
+          "native_output_sha256": "6cecc8365804e6c2cf58f4804dc9d10973ca98fcf30658d4468b3c15434c4b57",
+          "observation_sha256": "e889dc59e2d3d1e5f0231784206c8da781b0683983d3a0be1ea2c9bff9ecc363",
+          "output_shape": [
+            1,
+            10
+          ],
+          "step": 4
+        },
+        {
+          "input_shape": [
+            1,
+            410
+          ],
+          "label": "final",
+          "native_output_sha256": "312daa609c66c8b0d4cfb634ec0e10962b08d6f39b5fdd92784a1f1747a34118",
+          "observation_sha256": "d11056abaae811a966744f1bed0b6cc9ebd1c947d54da73b6f009129205a927c",
+          "output_shape": [
+            1,
+            10
+          ],
+          "step": 7
+        }
+      ],
+      "history_contract": "flat_time_major_history",
+      "jit": {
+        "finite": true,
+        "input_shape": [
+          8,
+          410
+        ],
+        "max_abs_action_error": 0.0,
+        "output_shape": [
+          8,
+          10
+        ]
+      },
+      "native_device_to_cpu_max_abs_action_error": 7.152557373046875e-07,
+      "native_output_sha256": "c3ff484f4f566fa8797aba846edd447b48d7c36da91e410c1fecdd29dbc8bce0",
+      "normalization_contract": "backend_export_helper",
+      "observation_batch_sha256": "d70d4bee7a9ac4d387da583d239679c57bc80410ffe3dd96291e963557cf686d",
+      "onnx": {
+        "finite": true,
+        "input_shape": [
+          8,
+          410
+        ],
+        "max_abs_action_error": 5.662441253662109e-07,
+        "output_shape": [
+          8,
+          10
+        ]
+      },
+      "sample_count": 8
+    },
+    "receipt_path": "/home/server/liufengrong/robot_lab/learnings/policy_tuning/RobotLab-Isaac-Velocity-Flat-LW-leg-CommandAmp-v0/2026-12-06_18-00-36/evidence/export/commandamp-50000-20261207-001/receipt.json",
+    "status": "completed",
+    "version": 4
+  },
+  "version": 2
+}
